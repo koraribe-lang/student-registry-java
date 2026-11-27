@@ -49,11 +49,12 @@ Expected output:
 
     12 checks passed
 
-## Development
+## Project Purpose
 
-This educational portfolio project was developed
-with AI-assisted guidance, customized, compiled,
-and tested locally using synthetic student data.
+This educational portfolio project focuses on
+student registration, object-oriented programming,
+data management, input validation, and automated
+software testing using synthetic student data.
 
 Student records are stored in memory.
 No external database is required.
