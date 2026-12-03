@@ -30,6 +30,7 @@ and automated software testing.
 ## Project Structure
 
 - StudentRegistry.java: Main application and tests.
+- StudentRegistryTest.java: Additional automated regression tests.
 - README.md: Project documentation.
 
 ## How to Compile
@@ -40,14 +41,29 @@ and automated software testing.
 
     java StudentRegistry
 
-## Test Results
+## Run the tests
 
-All 12 automated checks passed successfully
-on November 27, 2026.
+With a Java 21 JDK:
 
-Expected output:
+    javac StudentRegistry.java StudentRegistryTest.java
+    java StudentRegistry
+    java StudentRegistryTest
 
-    12 checks passed
+The original runner reports 12 checks. The regression suite reports 20
+additional checks, including blank input, state after rejected writes,
+duplicate preservation, hash collisions, and re-registration after removal.
+
+## Input, output, and design
+
+The registry stores an exact, case-sensitive ID and a non-blank name.
+Adding `("Aa", "First Student")` and `("BB", "Second Student")` succeeds
+even though the IDs share a Java string hash. A second add with ID `"Aa"`
+returns `false` and preserves the first name. A lookup returns
+`Optional.empty()` when an ID is absent. A missing removal returns `false`.
+
+`HashMap` uses the ID hash to narrow the search and string equality to
+distinguish keys. Lookup is typically O(1) with well-distributed hashes.
+The registry uses O(n) space and is designed for single-threaded, in-memory use.
 
 ## Project Purpose
 
